@@ -9,6 +9,13 @@ if (openButton && welcomeScreen && surpriseWorld) {
         welcomeScreen.style.display = "none";
         surpriseWorld.style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
+        const backgroundMusic = document.getElementById("background-music");
+
+if (backgroundMusic) {
+    backgroundMusic.play().catch(error => {
+        console.log("Music playback was blocked:", error);
+    });
+}
     });
 }
 
@@ -20,7 +27,9 @@ const closeScratch = document.getElementById("close-scratch");
 const scratchCanvas = document.getElementById("scratch-canvas");
 
 if (scratchOption && scratchModal && closeScratch && scratchCanvas) {
-    const ctx = scratchCanvas.getContext("2d");
+    const ctx = scratchCanvas.getContext("2d", {
+    willReadFrequently: true
+});
 
     let isScratching = false;
     let scratchRevealed = false;
@@ -343,7 +352,10 @@ if (
 }
 
 
-// BIRTHDAY FINALE
+
+// ==============================
+// BIRTHDAY CAKE & FINALE
+// ==============================
 
 const finaleOption = document.getElementById("finale-option");
 const finaleModal = document.getElementById("finale-modal");
@@ -351,52 +363,101 @@ const finaleClose = document.getElementById("finale-close");
 const lastSurprise = document.getElementById("last-surprise");
 const finaleMessage = document.getElementById("finale-message");
 
-if (
-    finaleOption && finaleModal &&
-    finaleClose && lastSurprise && finaleMessage
-) {
-    finaleOption.addEventListener("click", function () {
-        finaleModal.style.display = "block";
-        finaleMessage.textContent = "";
-    });
+const cakeModal = document.getElementById("cake-modal");
+const cakeClose = document.getElementById("cake-close");
+const makeWish = document.getElementById("make-wish");
+const cakeMessage = document.getElementById("cake-message");
 
+const birthdayMessages = [
+    "तिमी मुस्कुराउँदा, दिन आफैँ सुन्दर बनेको जस्तो लाग्छ। 🌸",
+
+    "तिम्रो जीवन सधैँ खुशी र सफलताले भरियोस्। जन्मदिनको शुभकामना! ❤️",
+
+    "If happiness had a face, I think it would look a little like your smile. 💗",
+
+    "Are you a shooting star? Because you make every moment magical! ✨",
+
+    "तुम्हारी मुस्कान किसी खूबसूरत सुबह से कम नहीं है। ❤️",
+
+    "अगर खुशियाँ फूल होतीं, तो तुम्हारी ज़िंदगी एक खूबसूरत बगीचा होती। 🌷",
+
+    "Are you made of magic? Because you make ordinary moments special! ✨"
+];
+
+// Open cake
+if (finaleOption && cakeModal) {
+    finaleOption.addEventListener("click", function () {
+        finaleModal.style.display = "none";
+        cakeModal.style.display = "flex";
+
+        cakeMessage.textContent =
+            "A little cake, made with lots of love! 🎂";
+
+        makeWish.textContent = "Make a Wish ✨";
+
+        document.querySelectorAll(".flame").forEach(flame => {
+            flame.style.display = "block";
+        });
+    });
+}
+
+// Close cake
+if (cakeClose && cakeModal) {
+    cakeClose.addEventListener("click", function () {
+        cakeModal.style.display = "none";
+    });
+}
+
+// Random birthday messages
+if (makeWish && cakeMessage) {
+    makeWish.addEventListener("click", function () {
+
+        const randomMessage = birthdayMessages[
+            Math.floor(Math.random() * birthdayMessages.length)
+        ];
+
+        cakeMessage.textContent = randomMessage;
+
+        makeWish.textContent = "Another Wish? 💖";
+
+    });
+}
+
+// Original finale controls
+if (finaleClose && finaleModal) {
+    finaleClose.addEventListener("click", function () {
+        finaleModal.style.display = "none";
+    });
+}
+
+if (lastSurprise && finaleMessage) {
     lastSurprise.addEventListener("click", function () {
         finaleMessage.textContent =
             "May every new chapter bring you happiness, courage and beautiful beginnings. Keep blooming, Ranju! 🪷💗";
     });
+}
 
-    finaleClose.addEventListener("click", function () {
-        finaleModal.style.display = "none";
-    });
 
-    finaleModal.addEventListener("click", function (event) {
-        if (event.target === finaleModal) {
-            finaleModal.style.display = "none";
+// BACKGROUND MUSIC
+const backgroundMusic = document.getElementById("background-music");
+const musicButton = document.getElementById("music-toggle");
+
+if (backgroundMusic && musicButton) {
+    musicButton.addEventListener("click", function () {
+        if (backgroundMusic.paused) {
+            backgroundMusic.play()
+                .then(() => {
+                    musicButton.textContent = "🔊 Music On";
+                })
+                .catch(error => {
+                    console.log("Music could not play:", error);
+                });
+        } else {
+            backgroundMusic.pause();
+            musicButton.textContent = "🔇 Music Off";
         }
     });
 }
 
-const music = document.getElementById("background-music");
 
-document.getElementById("open-surprise").addEventListener("click", function() {
-    music.play().catch(error => {
-        console.log("Music could not start:", error);
-    });
-});
-const musicButton = document.getElementById("music-toggle");
 
-musicButton.addEventListener("click", function() {
-    if (music.paused) {
-        music.play();
-    } else {
-        music.pause();
-    }
-});
-
-music.addEventListener("play", function() {
-    musicButton.textContent = "⏸️ Pause Music";
-});
-
-music.addEventListener("pause", function() {
-    musicButton.textContent = "🎵 Play Music";
-});
