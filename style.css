@@ -1015,3 +1015,10 @@ backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow: 0 4px 15px rgba(150, 80, 120, 0.2);
 }
+.finale-age {
+    font-size: 22px;
+    color: #d45b91;
+    font-weight: bold;
+    margin: 15px 0 20px;
+    letter-spacing: 1px;
+}
