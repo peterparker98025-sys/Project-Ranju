@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f5">
+    <title>For Ranju 🌸</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+<main id="app">
+
+    <section class="welcome-screen">
+
+        <div class="floating-heart">♡</div>
+        <div class="floating-star">✦</div>
+
+        <div class="welcome-card">
+
+            <p class="top-text">A LITTLE SURPRISE FOR YOU</p>
+
+            <div class="flower">🪷</div>
+
+            <h1>Happy Birthday</h1>
+
+            <h2>Ranju ♡</h2>
+
+            <p class="welcome-message">
+                Today is all about celebrating you.
+                Someone made a little world full of
+                surprises just for your special day.
+            </p>
+
+            <button id="open-surprise">
+                Open Your Surprise ✨
+            </button>
+
+            <p class="bottom-text">
+                Made with lots of care ♡
+            </p>
+
+        </div>
+
+        <p class="footer-text">
+            A little world of memories, smiles and surprises.
+        </p>
+
+    </section>
+
+
+<section class="surprise-world" id="surprise-world">
+
+    <div class="lotus-decoration">🪷</div>
+
+    <p class="top-text">WELCOME TO YOUR LITTLE WORLD</p>
+
+    <h1>Hello, Ranju! ♡</h1>
+
+    <p class="world-message">
+        A little place filled with smiles,
+        memories and lovely surprises.
+    </p>
+
+    <div class="surprise-grid">
+
+        <div class="surprise-item" id="scratch-option">
+            <div>🎟️</div>
+            <h3>Scratch & Reveal</h3>
+            <p>Something is waiting for you</p>
+        </div>
+
+        <div class="surprise-item" id="game-option">
+            <div>🎮</div>
+            <h3>Little Games</h3>
+            <p>Let's have some fun</p>
+        </div>
+
+        <div class="surprise-item" id="letter-option">
+            <div>💌</div>
+            <h3>Secret Letters</h3>
+            <p>A few words from the heart</p>
+        </div>
+
+       <div class="surprise-item" id="gallery-option">
+    <div>📸</div>
+    <h3>Memory Gallery</h3>
+    <p>Beautiful moments together</p>
+</div>
+
+        <div class="surprise-item" id="gift-option">
+            <div>🎁</div>
+            <h3>Virtual Gifts</h3>
+            <p>Open your little surprises</p>
+        </div>
+
+        <div class="surprise-item" id="lotus-option">
+            <div>🪷</div>
+            <h3>Lotus Garden</h3>
+            <p>A little garden just for you</p>
+        </div>
+
+
+<div class="surprise-item" id="finale-option">
+    <div>🎂</div>
+    <h3>Birthday Finale</h3>
+    <p>One last beautiful surprise</p>
+</div>
+
+    </div>
+
+
+<div class="scratch-modal" id="scratch-modal">
+
+    <div class="scratch-box">
+
+        <button class="close-scratch" id="close-scratch">
+            ✕
+        </button>
+
+        <div class="scratch-lotus">🪷</div>
+
+        <h2>A Little Birthday Surprise</h2>
+
+        <p class="scratch-instruction">
+            Scratch the card to reveal your message!
+        </p>
+
+        <div class="scratch-area">
+
+            <div class="hidden-message">
+                <span>🌸</span>
+                <h3>Happy Birthday, Ranju!</h3>
+                <p>
+                    May your days bloom with happiness,
+                    peace and beautiful memories.
+                </p>
+                <span>🪷 ♡ 🪷</span>
+            </div>
+
+            <canvas id="scratch-canvas"
+                    width="320"
+                    height="180">
+            </canvas>
+
+        </div>
+
+        <p class="scratch-hint">
+            Use your finger or mouse to scratch ✨
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- SECRET LETTER -->
+
+<div class="letter-modal" id="letter-modal">
+
+    <div class="letter-box">
+
+        <button class="close-letter" id="close-letter">
+            ✕
+        </button>
+
+        <div class="envelope-icon">💌</div>
+
+        <p class="letter-label">A LETTER FOR YOU</p>
+
+        <h2>Dear Ranju, 🪷</h2>
+
+       
+<div class="letter-content">
+
+    <p>Happy Birthday, Ranju! ❤️</p>
+
+    <p>
+        There are some feelings that time cannot
+        simply erase. I still have a special place
+        for you in my heart, and I want you to know
+        that my feelings were always genuine.
+    </p>
+
+    <p>
+        I haven't felt the same kind of love for
+        anyone else since you. You were someone
+        truly special to me, and knowing you
+        taught me many things about love,
+        patience and understanding.
+    </p>
+
+    <p>
+        I don't know what the future holds,
+        and I don't expect anything from you.
+        I just wanted to express what is in
+        my heart.
+    </p>
+
+    <p>
+        As you enter a new chapter of your life,
+        I wish you endless happiness, success,
+        beautiful opportunities and countless
+        reasons to smile.
+    </p>
+
+    <p>
+        Keep blooming like a lotus, Ranju.
+        Never stop being yourself. 🪷
+    </p>
+
+    <p class="letter-ending">
+        With genuine care and warm wishes,<br>
+        Someone who will always wish you well ♡
+    </p>
+
+</div>
+
+
+        <div class="letter-flower">🪷</div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+<!-- VIRTUAL GIFT SECTION -->
+
+<div class="gift-modal" id="gift-modal">
+
+    <div class="gift-container">
+
+        <button class="gift-close" id="gift-close">✕</button>
+
+        <div class="gift-heading">
+            <div>🪷</div>
+            <h2>Little Gifts for Ranju</h2>
+            <p>Choose a gift and discover your surprise!</p>
+        </div>
+
+        <div class="gift-grid">
+
+            <button class="gift-box" data-gift="0">
+                <span>🎁</span>
+                <p>Gift One</p>
+            </button>
+
+            <button class="gift-box" data-gift="1">
+                <span>🎀</span>
+                <p>Gift Two</p>
+            </button>
+
+            <button class="gift-box" data-gift="2">
+                <span>💝</span>
+                <p>Gift Three</p>
+            </button>
+
+        </div>
+
+        <div class="gift-message" id="gift-message">
+            <div>✨</div>
+            <h3>Your surprise is waiting!</h3>
+            <p>Choose one of the gifts above.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BIRTHDAY FINALE -->
+<div class="finale-modal" id="finale-modal">
+
+    <div class="finale-container">
+
+        <div class="finale-flowers">
+            🪷 🌸 🪷 🌸 🪷
+        </div>
+
+        <h1>Happy Birthday, Ranju! 🎂</h1>
+
+        <h2>A Day as Beautiful as You 💗</h2>
+
+        <p>
+            May your life always be filled with happiness,
+            beautiful memories, peaceful moments,
+            and countless reasons to smile.
+        </p>
+
+        <div class="finale-flowers">
+            🌷 💮 🌷 💮 🌷
+        </div>
+
+        <button id="last-surprise">
+            One Last Surprise 💌
+        </button>
+
+        <p id="finale-message"></p>
+
+        <button id="finale-close">
+            Close ✨
+        </button>
+
+    </div>
+
+</div>
+
+
+</main>
+
+
+   
+
+
+<!-- Memory Gallery -->
+<div class="gallery-modal" id="gallery-modal">
+    <div class="gallery-container">
+        <button id="gallery-close">✕</button>
+
+        <h2>Our Beautiful Memories 🪷</h2>
+        <p>Some moments are worth keeping forever.</p>
+
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="images/19.jpeg" alt="Memory 1">
+                <p>A beautiful memory ❤️</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/7.jpg" alt="Memory 2">
+                <p>A special moment 🌸</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/11.jpeg" alt="Memory 3">
+                <p>Keep blooming 🪷</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- LOTUS GARDEN -->
+<div class="garden-modal" id="garden-modal">
+    <div class="garden-container">
+
+        <button id="garden-close">✕</button>
+
+        <h2>Ranju's Little Lotus Garden 🪷</h2>
+
+        <p>Every beautiful thing grows with care.</p>
+
+        
+<div id="lotus-flowers">
+    <span class="garden-seed">🌱</span>
+</div>
+
+<p class="flower-counter">
+    Flowers grown: <span id="flower-count">0</span> / 10
+</p>
+
+
+        <h3 id="garden-message">
+            Your garden is waiting to bloom!
+        </h3>
+
+        <button id="grow-lotus">
+            Grow a Lotus 🌸
+        </button>
+
+    </div>
+</div>
+
+
+
+<!-- LITTLE GAMES -->
+<div class="game-modal" id="game-modal">
+    <div class="game-container">
+
+        <button id="game-close">✕</button>
+
+        <h2>Catch the Lotus! 🪷</h2>
+        <p>Catch as many lotus flowers as you can in 30 seconds!</p>
+
+        <div class="game-stats">
+            <h3>Score: <span id="game-score">0</span></h3>
+            <h3>Time: <span id="game-timer">30</span>s</h3>
+        </div>
+
+        <div id="game-area">
+            <button id="lotus-target">🪷</button>
+        </div>
+
+        <p id="game-message">Ready for the challenge?</p>
+
+        <button id="game-start">Start Game 🎮</button>
+
+    </div>
+</div>
+
+<button id="music-toggle">
+    🎵 Play Music
+</button>
+
+<audio id="background-music" loop>
+    <source src="audio/background-music.mp3" type="audio/mpeg">
+</audio>
+
+ <script src="script.js"></script>
+</body>
+</html>

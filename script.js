@@ -1,0 +1,402 @@
+
+// WELCOME SCREEN
+const openButton = document.getElementById("open-surprise");
+const welcomeScreen = document.querySelector(".welcome-screen");
+const surpriseWorld = document.getElementById("surprise-world");
+
+if (openButton && welcomeScreen && surpriseWorld) {
+    openButton.addEventListener("click", function () {
+        welcomeScreen.style.display = "none";
+        surpriseWorld.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+
+// SCRATCH CARD INTERACTION
+const scratchOption = document.getElementById("scratch-option");
+const scratchModal = document.getElementById("scratch-modal");
+const closeScratch = document.getElementById("close-scratch");
+const scratchCanvas = document.getElementById("scratch-canvas");
+
+if (scratchOption && scratchModal && closeScratch && scratchCanvas) {
+    const ctx = scratchCanvas.getContext("2d");
+
+    let isScratching = false;
+    let scratchRevealed = false;
+
+    function setupScratchCard() {
+        scratchRevealed = false;
+        ctx.globalCompositeOperation = "source-over";
+
+        const gradient = ctx.createLinearGradient(0, 0, 320, 180);
+        gradient.addColorStop(0, "#e9a6c4");
+        gradient.addColorStop(1, "#c7a2e9");
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 320, 180);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 21px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("Scratch Me! ✨", 160, 95);
+
+        ctx.font = "15px Arial";
+        ctx.fillText("Reveal your surprise", 160, 125);
+
+        ctx.globalCompositeOperation = "destination-out";
+    }
+
+    function getScratchPosition(event) {
+        const rect = scratchCanvas.getBoundingClientRect();
+
+        return {
+            x: (event.clientX - rect.left) * 320 / rect.width,
+            y: (event.clientY - rect.top) * 180 / rect.height
+        };
+    }
+
+    scratchOption.addEventListener("click", function () {
+        scratchModal.style.display = "flex";
+        setupScratchCard();
+    });
+
+    closeScratch.addEventListener("click", function () {
+        scratchModal.style.display = "none";
+    });
+
+    scratchCanvas.addEventListener("pointerdown", function (event) {
+        if (scratchRevealed) return;
+
+        isScratching = true;
+        scratchCanvas.setPointerCapture(event.pointerId);
+
+        const pos = getScratchPosition(event);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    scratchCanvas.addEventListener("pointermove", function (event) {
+        if (!isScratching || scratchRevealed) return;
+
+        const pos = getScratchPosition(event);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    function stopScratching() {
+        isScratching = false;
+        if (scratchRevealed) return;
+
+        const pixels = ctx.getImageData(0, 0, 320, 180).data;
+        let transparent = 0;
+
+        for (let i = 3; i < pixels.length; i += 4) {
+            if (pixels[i] < 128) transparent++;
+        }
+
+        if (transparent / (320 * 180) > 0.38) {
+            scratchRevealed = true;
+            ctx.clearRect(0, 0, 320, 180);
+        }
+    }
+
+    scratchCanvas.addEventListener("pointerup", stopScratching);
+    scratchCanvas.addEventListener("pointercancel", stopScratching);
+}
+
+
+// SECRET LETTER INTERACTION
+const letterOption = document.getElementById("letter-option");
+const letterModal = document.getElementById("letter-modal");
+const closeLetter = document.getElementById("close-letter");
+
+if (letterOption && letterModal && closeLetter) {
+    letterOption.addEventListener("click", function () {
+        letterModal.style.display = "flex";
+    });
+
+    closeLetter.addEventListener("click", function () {
+        letterModal.style.display = "none";
+    });
+}
+
+
+// VIRTUAL GIFT INTERACTION
+const giftOption = document.getElementById("gift-option");
+const giftModal = document.getElementById("gift-modal");
+const giftClose = document.getElementById("gift-close");
+const giftMessage = document.getElementById("gift-message");
+
+const giftSurprises = [
+    {
+        title: "A Birthday Wish 🌸",
+        message: "May every new day bring you happiness, laughter and beautiful opportunities. Happy Birthday, Ranju!"
+    },
+    {
+        title: "A Lotus for You 🪷",
+        message: "Like a lotus, keep growing beautifully and shining in your own way. Never stop believing in yourself!"
+    },
+    {
+        title: "A Wish for Your Future ✨",
+        message: "May your dreams come true, your hard work bring success and your future be filled with wonderful adventures."
+    }
+];
+
+if (giftOption && giftModal && giftClose && giftMessage) {
+    giftOption.addEventListener("click", function () {
+        giftModal.style.display = "block";
+    });
+
+    giftClose.addEventListener("click", function () {
+        giftModal.style.display = "none";
+    });
+
+    document.querySelectorAll(".gift-box").forEach(function (box) {
+        box.addEventListener("click", function () {
+            const giftNumber = Number(this.dataset.gift);
+            const surprise = giftSurprises[giftNumber];
+
+            if (!surprise) return;
+
+            giftMessage.innerHTML = `
+                <div>🪷</div>
+                <h3>${surprise.title}</h3>
+                <p>${surprise.message}</p>
+            `;
+        });
+    });
+}
+
+
+// MEMORY GALLERY INTERACTION
+const galleryOption = document.getElementById("gallery-option");
+const galleryModal = document.getElementById("gallery-modal");
+const galleryClose = document.getElementById("gallery-close");
+
+if (galleryOption && galleryModal && galleryClose) {
+    galleryOption.addEventListener("click", function () {
+        galleryModal.style.display = "block";
+    });
+
+    galleryClose.addEventListener("click", function () {
+        galleryModal.style.display = "none";
+    });
+
+    galleryModal.addEventListener("click", function (event) {
+        if (event.target === galleryModal) {
+            galleryModal.style.display = "none";
+        }
+    });
+}
+
+
+
+// LITTLE GAMES - LOTUS CATCHING CHALLENGE
+
+const gameOption = document.getElementById("game-option");
+const gameModal = document.getElementById("game-modal");
+const gameClose = document.getElementById("game-close");
+const lotusTarget = document.getElementById("lotus-target");
+const gameScore = document.getElementById("game-score");
+const gameTimer = document.getElementById("game-timer");
+const gameMessage = document.getElementById("game-message");
+const gameStart = document.getElementById("game-start");
+const gameArea = document.getElementById("game-area");
+
+let score = 0;
+let timeLeft = 30;
+let gameInterval = null;
+let gameRunning = false;
+
+function moveLotus() {
+    const maxX = gameArea.clientWidth - lotusTarget.offsetWidth;
+    const maxY = gameArea.clientHeight - lotusTarget.offsetHeight;
+
+    lotusTarget.style.left = Math.random() * maxX + "px";
+    lotusTarget.style.top = Math.random() * maxY + "px";
+}
+
+if (
+    gameOption && gameModal && gameClose &&
+    lotusTarget && gameScore && gameTimer &&
+    gameMessage && gameStart && gameArea
+) {
+    gameOption.addEventListener("click", function () {
+        gameModal.style.display = "block";
+        gameMessage.textContent = "Press Start to catch lotus flowers!";
+    });
+
+    gameStart.addEventListener("click", function () {
+        clearInterval(gameInterval);
+
+        score = 0;
+        timeLeft = 30;
+        gameRunning = true;
+
+        gameScore.textContent = score;
+        gameTimer.textContent = timeLeft;
+        gameMessage.textContent = "Catch those lotus flowers! 🪷";
+        gameStart.textContent = "Playing...";
+        lotusTarget.style.display = "block";
+
+        moveLotus();
+
+        gameInterval = setInterval(function () {
+            timeLeft--;
+            gameTimer.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(gameInterval);
+                gameRunning = false;
+                lotusTarget.style.display = "none";
+                gameMessage.textContent =
+                    "Time's up! You caught " + score + " lotus flowers! 🌸";
+                gameStart.textContent = "Play Again 🎮";
+            }
+        }, 1000);
+    });
+
+    lotusTarget.addEventListener("click", function () {
+        if (!gameRunning) return;
+
+        score++;
+        gameScore.textContent = score;
+        moveLotus();
+    });
+
+    gameClose.addEventListener("click", function () {
+        clearInterval(gameInterval);
+        gameRunning = false;
+        gameModal.style.display = "none";
+    });
+
+    gameModal.addEventListener("click", function (event) {
+        if (event.target === gameModal) {
+            clearInterval(gameInterval);
+            gameRunning = false;
+            gameModal.style.display = "none";
+        }
+    });
+}
+
+
+
+// LOTUS GARDEN
+
+const lotusOption = document.getElementById("lotus-option");
+const gardenModal = document.getElementById("garden-modal");
+const gardenClose = document.getElementById("garden-close");
+const growLotus = document.getElementById("grow-lotus");
+const lotusFlowers = document.getElementById("lotus-flowers");
+const gardenMessage = document.getElementById("garden-message");
+const flowerCountDisplay = document.getElementById("flower-count");
+
+let flowerCount = 0;
+
+const flowerTypes = ["🪷", "🌸", "🌺", "🌼", "💮"];
+
+if (
+    lotusOption && gardenModal && gardenClose &&
+    growLotus && lotusFlowers && gardenMessage &&
+    flowerCountDisplay
+) {
+    lotusOption.addEventListener("click", function () {
+        gardenModal.style.display = "block";
+    });
+
+    growLotus.addEventListener("click", function () {
+        if (flowerCount >= 10) return;
+
+        flowerCount++;
+
+        const flower = document.createElement("span");
+        flower.textContent =
+            flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+
+        lotusFlowers.appendChild(flower);
+
+        flowerCountDisplay.textContent = flowerCount;
+
+        if (flowerCount === 10) {
+            gardenMessage.textContent =
+                "Your garden is full of beauty! Happy Birthday, Ranju! 🪷";
+            growLotus.textContent = "Garden Complete! 💖";
+            growLotus.disabled = true;
+        } else {
+            gardenMessage.textContent =
+                "Beautiful! " + flowerCount + " flowers have bloomed! 🌸";
+        }
+    });
+
+    gardenClose.addEventListener("click", function () {
+        gardenModal.style.display = "none";
+    });
+
+    gardenModal.addEventListener("click", function (event) {
+        if (event.target === gardenModal) {
+            gardenModal.style.display = "none";
+        }
+    });
+}
+
+
+// BIRTHDAY FINALE
+
+const finaleOption = document.getElementById("finale-option");
+const finaleModal = document.getElementById("finale-modal");
+const finaleClose = document.getElementById("finale-close");
+const lastSurprise = document.getElementById("last-surprise");
+const finaleMessage = document.getElementById("finale-message");
+
+if (
+    finaleOption && finaleModal &&
+    finaleClose && lastSurprise && finaleMessage
+) {
+    finaleOption.addEventListener("click", function () {
+        finaleModal.style.display = "block";
+        finaleMessage.textContent = "";
+    });
+
+    lastSurprise.addEventListener("click", function () {
+        finaleMessage.textContent =
+            "May every new chapter bring you happiness, courage and beautiful beginnings. Keep blooming, Ranju! 🪷💗";
+    });
+
+    finaleClose.addEventListener("click", function () {
+        finaleModal.style.display = "none";
+    });
+
+    finaleModal.addEventListener("click", function (event) {
+        if (event.target === finaleModal) {
+            finaleModal.style.display = "none";
+        }
+    });
+}
+
+const music = document.getElementById("background-music");
+
+document.getElementById("open-surprise").addEventListener("click", function() {
+    music.play().catch(error => {
+        console.log("Music could not start:", error);
+    });
+});
+const musicButton = document.getElementById("music-toggle");
+
+musicButton.addEventListener("click", function() {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+});
+
+music.addEventListener("play", function() {
+    musicButton.textContent = "⏸️ Pause Music";
+});
+
+music.addEventListener("pause", function() {
+    musicButton.textContent = "🎵 Play Music";
+});
