@@ -1374,3 +1374,29 @@ backdrop-filter: blur(12px);
         max-height: 70vh;
     }
 }
+
+/* FLOATING MUSIC BUTTON */
+
+#music-toggle {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 10020;
+
+    background: linear-gradient(135deg, #e9a6c4, #c7a2e9);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+    padding: 13px 20px;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(120, 70, 120, 0.25);
+}
+
+#music-toggle:hover {
+    transform: translateY(-3px);
+}
