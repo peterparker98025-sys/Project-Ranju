@@ -465,6 +465,50 @@
     <source src="audio/background-music.mp3" type="audio/mpeg">
 </audio>
 
+
+<!-- RANJU AI CHATBOT -->
+<div class="ai-chat-widget">
+
+    <button id="ai-chat-toggle" class="ai-chat-toggle">
+        🪷 Chat with AI
+    </button>
+
+    <div id="ai-chat-window" class="ai-chat-window">
+
+        <div class="ai-chat-header">
+            <div>
+                <h3>Ranju's AI Companion 🪷</h3>
+                <p>Your friendly birthday companion</p>
+            </div>
+            <button id="ai-chat-close">✕</button>
+        </div>
+
+        <div id="ai-chat-messages" class="ai-chat-messages">
+            <div class="ai-message bot-message">
+                Hi! 🌸 I'm your friendly AI companion.
+                You can talk to me in English or नेपाली.
+            </div>
+        </div>
+
+        <form id="ai-chat-form" class="ai-chat-form">
+            <input
+                id="ai-chat-input"
+                type="text"
+                placeholder="Type your message..."
+                maxlength="1000"
+                autocomplete="off"
+                required
+            >
+            <button type="submit">➤</button>
+        </form>
+
+        <p class="ai-chat-footer">
+            Made with 🪷 for Ranju
+        </p>
+
+    </div>
+</div>
+
  <script src="script.js"></script>
 </body>
 </html>

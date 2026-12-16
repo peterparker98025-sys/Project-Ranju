@@ -461,3 +461,127 @@ if (backgroundMusic && musicButton) {
 
 
 
+
+// ==============================
+// RANJU AI CHATBOT
+// ==============================
+
+const chatToggle = document.getElementById("ai-chat-toggle");
+const chatWindow = document.getElementById("ai-chat-window");
+const chatClose = document.getElementById("ai-chat-close");
+const chatForm = document.getElementById("ai-chat-form");
+const chatInput = document.getElementById("ai-chat-input");
+const chatMessages = document.getElementById("ai-chat-messages");
+
+let conversation = [];
+let chatBusy = false;
+
+// Open chatbot
+if (chatToggle && chatWindow) {
+    chatToggle.addEventListener("click", function () {
+        chatWindow.style.display = "flex";
+        chatInput.focus();
+    });
+}
+
+// Close chatbot
+if (chatClose && chatWindow) {
+    chatClose.addEventListener("click", function () {
+        chatWindow.style.display = "none";
+    });
+}
+
+// Display messages safely
+function addChatMessage(message, sender) {
+    const messageElement = document.createElement("div");
+
+    messageElement.className =
+        sender === "user"
+            ? "ai-message user-message"
+            : "ai-message bot-message";
+
+    messageElement.textContent = message;
+
+    chatMessages.appendChild(messageElement);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return messageElement;
+}
+
+// Send message to AI
+if (chatForm && chatInput && chatMessages) {
+    chatForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const userMessage = chatInput.value.trim();
+
+        if (!userMessage || chatBusy) return;
+
+        chatBusy = true;
+        chatInput.disabled = true;
+
+        addChatMessage(userMessage, "user");
+        chatInput.value = "";
+
+        conversation.push({
+            role: "user",
+            content: userMessage
+        });
+
+        const loadingMessage = addChatMessage(
+            "Thinking... 🪷",
+            "assistant"
+        );
+
+        const sendButton = chatForm.querySelector("button");
+        if (sendButton) sendButton.disabled = true;
+
+        try {
+            const response = await fetch("/api/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    messages: conversation.slice(-10)
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "AI request failed.");
+            }
+
+            if (typeof data.reply !== "string" || !data.reply.trim()) {
+                throw new Error("The AI returned an empty reply.");
+            }
+
+            loadingMessage.textContent = data.reply;
+
+            conversation.push({
+                role: "assistant",
+                content: data.reply
+            });
+
+            conversation = conversation.slice(-10);
+
+        } catch (error) {
+            console.error("Chatbot error:", error);
+
+            loadingMessage.textContent =
+                "Sorry! Something went wrong. Please try again. 🌸";
+
+            conversation.pop();
+
+        } finally {
+            chatBusy = false;
+            chatInput.disabled = false;
+
+            if (sendButton) sendButton.disabled = false;
+
+            chatInput.focus();
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    });
+}
