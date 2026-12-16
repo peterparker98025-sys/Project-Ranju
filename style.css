@@ -1400,3 +1400,24 @@ backdrop-filter: blur(12px);
 #music-toggle:hover {
     transform: translateY(-3px);
 }
+/* MUSIC BUTTON - SMALL FLOATING STYLE */
+#music-toggle {
+    position: fixed !important;
+    left: 20px !important;
+    bottom: 22px !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: 180px;
+    padding: 12px 20px !important;
+    border-radius: 30px !important;
+    z-index: 10000 !important;
+    font-size: 14px;
+}
+
+/* KEEP AI CHAT ABOVE OTHER BUTTONS */
+.ai-chat-widget {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 10010 !important;
+}
