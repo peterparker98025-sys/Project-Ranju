@@ -2310,3 +2310,108 @@ backdrop-filter: blur(12px);
         padding: 40px 15px 25px;
     }
 }
+/* ==============================
+   GRAND BIRTHDAY CELEBRATION
+============================== */
+
+.celebration-effects {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cake-container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Confetti */
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 15px;
+    opacity: 0;
+    animation: confettiFall var(--fall-time) linear var(--fall-delay) forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-5vh) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Fireworks */
+
+.firework-burst {
+    position: absolute;
+    left: var(--firework-x);
+    top: var(--firework-y);
+    width: 0;
+    height: 0;
+}
+
+.firework-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--firework-color);
+    box-shadow: 0 0 10px var(--firework-color);
+    animation: fireworkBurst 1.1s ease-out forwards;
+}
+
+@keyframes fireworkBurst {
+    from {
+        transform: rotate(var(--angle)) translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: rotate(var(--angle)) translateY(var(--distance)) scale(0.2);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confetti-piece,
+    .firework-particle {
+        animation-duration: 0.01ms;
+    }
+}
+/* Golden Birthday Celebration Glow */
+
+.cake-modal {
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 215, 120, 0.28),
+            transparent 65%
+        ),
+        rgba(20, 10, 30, 0.88);
+}
+
+.cake-container {
+    animation: cakeGrandEntrance 1.2s ease-out;
+}
+
+@keyframes cakeGrandEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.75) translateY(25px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}

@@ -1070,3 +1070,95 @@ if (
         }
     });
 }
+// ==============================
+// GRAND BIRTHDAY CELEBRATION
+// ==============================
+
+const grandCelebration = document.getElementById("celebration-effects");
+const grandConfetti = document.getElementById("confetti-container");
+const grandFireworks = document.getElementById("fireworks-container");
+
+let grandFireworkTimer = null;
+
+function startBirthdayCelebration() {
+    if (!grandCelebration || !grandConfetti || !grandFireworks) return;
+
+    grandConfetti.innerHTML = "";
+    grandFireworks.innerHTML = "";
+
+    // Create falling confetti
+    const confettiColors = [
+        "#ff69b4", "#ffd700", "#a78bfa",
+        "#7ee8fa", "#ffffff", "#ff9fba"
+    ];
+
+    for (let i = 0; i < 65; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.background =
+            confettiColors[Math.floor(Math.random() * confettiColors.length)];
+
+        piece.style.setProperty("--fall-time", (3 + Math.random() * 3) + "s");
+        piece.style.setProperty("--fall-delay", (Math.random() * 2) + "s");
+
+        grandConfetti.appendChild(piece);
+    }
+
+    // Create fireworks
+    function createFirework() {
+        const burst = document.createElement("div");
+        burst.className = "firework-burst";
+
+        burst.style.setProperty("--firework-x", (10 + Math.random() * 80) + "%");
+        burst.style.setProperty("--firework-y", (12 + Math.random() * 45) + "%");
+
+        const colors = ["#ff69b4", "#ffd700", "#ffffff", "#a78bfa", "#7ee8fa"];
+
+        for (let i = 0; i < 14; i++) {
+            const particle = document.createElement("span");
+            particle.className = "firework-particle";
+
+            particle.style.setProperty("--angle", (i * (360 / 14)) + "deg");
+            particle.style.setProperty("--distance", (45 + Math.random() * 55) + "px");
+            particle.style.setProperty(
+                "--firework-color",
+                colors[Math.floor(Math.random() * colors.length)]
+            );
+
+            burst.appendChild(particle);
+        }
+
+        grandFireworks.appendChild(burst);
+
+        setTimeout(() => burst.remove(), 1200);
+    }
+
+    createFirework();
+
+    clearInterval(grandFireworkTimer);
+    grandFireworkTimer = setInterval(createFirework, 850);
+}
+
+// Start celebration when the cake opens
+const grandFinaleButton = document.getElementById("finale-option");
+
+if (grandFinaleButton) {
+    grandFinaleButton.addEventListener("click", () => {
+        setTimeout(startBirthdayCelebration, 100);
+    });
+}
+
+// Stop effects when the cake closes
+const grandCakeClose = document.getElementById("cake-close");
+
+if (grandCakeClose) {
+    grandCakeClose.addEventListener("click", () => {
+        clearInterval(grandFireworkTimer);
+        grandFireworkTimer = null;
+
+        if (grandConfetti) grandConfetti.innerHTML = "";
+        if (grandFireworks) grandFireworks.innerHTML = "";
+    });
+}
