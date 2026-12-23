@@ -593,8 +593,9 @@ const voiceGreetingType = document.getElementById("voice-type");
 const voiceGreetingLanguage = document.getElementById("greeting-language");
 
 const birthdayGreetings = {
-    en: "Happy birthday, Ranju! Wishing you a beautiful day filled with happiness, laughter, and lovely memories. May the year ahead bring you many wonderful moments. Enjoy your special day!",
-    ne: "जन्मदिनको धेरै धेरै शुभकामना, रञ्जु! तिम्रो दिन खुशी, हाँसो र सुन्दर सम्झनाहरूले भरियोस्। आउने वर्षले तिम्रो जीवनमा धेरै राम्रा अवसर र खुसीहरू ल्याओस्। आजको दिन रमाइलोसँग बिताऊ।"
+    en: "Hey, Ranju! Happy Birthday! I hope you have an amazing day filled with happiness, laughter, and lots of beautiful moments. Keep smiling, keep being yourself, and never stop chasing your dreams. Wishing you a wonderful year ahead. Enjoy your special day!",
+
+    ne: "हेलो रञ्जु! जन्मदिनको धेरै धेरै शुभकामना! आजको दिन धेरै रमाइलो होस्। तिम्रो जीवनमा सधैँ खुशी, सफलता र सुन्दर पलहरू आइरहून्। आफ्नो सपना पूरा गर्दै अघि बढिरहनू। सधैँ मुस्कुराइरहनू। जन्मदिनको धेरै धेरै शुभकामना!"
 };
 
 function findBirthdayVoice(language, type) {
@@ -619,6 +620,15 @@ function findBirthdayVoice(language, type) {
 
 if ("speechSynthesis" in window) {
     voiceGreetingPlay.addEventListener("click", function () {
+        const voiceLotus = document.getElementById("voice-lotus");
+
+if (voiceLotus) {
+    voiceLotus.classList.remove("bloom");
+
+    void voiceLotus.offsetWidth;
+
+    voiceLotus.classList.add("bloom");
+}
         window.speechSynthesis.cancel();
 
         const language = voiceGreetingLanguage.value;
@@ -640,9 +650,12 @@ if ("speechSynthesis" in window) {
 
         message.voice = voice;
         message.lang = language === "ne" ? "ne-NP" : "en-US";
-        message.rate = 0.9;
-        message.pitch = type === "female" ? 1.15 : 0.9;
 
+message.rate = language === "ne" ? 0.82 : 0.88;
+
+message.pitch = type === "female" ? 1.05 : 0.95;
+
+message.volume = 1;
         window.speechSynthesis.speak(message);
     });
 
