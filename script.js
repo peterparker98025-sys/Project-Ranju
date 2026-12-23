@@ -690,3 +690,295 @@ message.onerror = function () {
 } else {
     alert("Sorry, your browser does not support voice greetings.");
 }
+
+// =====================================
+// OPEN WHEN LETTERS - 10 ORIGINAL LETTERS
+// =====================================
+
+const openWhenLetterData = [
+    {
+        title: "On Your Birthday",
+        body: `My dearest Ranju,
+
+Happy Birthday!
+
+Today is all about you, and I hope this new chapter of your life brings you countless reasons to smile.
+
+I don't know how many birthdays I'll get to celebrate with you, or what our future holds, but I genuinely wish that every birthday of yours is filled with happiness, beautiful surprises and people who make you feel special.
+
+You deserve beautiful things, Ranju. You deserve peaceful mornings, unforgettable nights, dreams that come true and a life that makes you proud.
+
+I wish I could put all the happiness in the world into one little gift for you. Since I can't, I've made this little universe of words for you.
+
+Never forget how special you are.
+
+Happy Birthday, my Ranju.
+
+With love,
+Prasanna`
+    },
+    {
+        title: "When You Miss Me",
+        body: `Hey Ranju,
+
+If you're reading this because you miss me, maybe somewhere in your heart a little memory brought you here.
+
+I don't know what you're thinking right now, but I hope it makes you smile.
+
+Distance, silence and time can change many things, but the memories we create remain a part of our story.
+
+Sometimes I wish we could go back to those moments when everything felt simple and we didn't have to think so much about tomorrow.
+
+If you ever remember me, I hope you remember the good moments, the silly conversations and the little things that once made us happy.
+
+Take care of yourself, Ranju.
+
+Some memories will always have a special place in my heart.
+
+Yours,
+Prasanna.`
+    },
+    {
+        title: "When You're Sad",
+        body: `Dear Ranju,
+
+First of all, take a little breath.
+
+I know life isn't always beautiful. Sometimes things don't happen the way we want, sometimes people misunderstand us, and sometimes even the strongest people need a moment to feel everything.
+
+But please don't let one difficult day convince you that your entire life is going wrong.
+
+You are capable of so many beautiful things.
+
+I wish I could remind you that you deserve kindness, patience and happiness, especially on the days when you find it difficult to believe that yourself.
+
+You don't have to be strong every single moment.
+
+I hope tomorrow gives you a new reason to smile.
+
+And remember, your happiness matters.
+
+Always wishing the best for you,
+Prasanna.`
+    },
+    {
+        title: "When Nobody Understands",
+        body: `Ranju,
+
+Sometimes explaining what's happening inside your heart is harder than keeping everything silent.
+
+You might have a thousand thoughts but not know how to express even one of them.
+
+I just want you to know that your feelings matter.
+
+You don't have to pretend to be happy all the time. You don't have to become someone else to be accepted.
+
+Be yourself. Keep your beautiful dreams. Keep growing.
+
+And never forget that you deserve people who listen to you without making you feel small.
+
+I hope you always find someone who understands your silence as much as your words.
+
+With warm wishes,
+Prasanna.`
+    },
+    {
+        title: "When You're Angry With Me",
+        body: `Hey Ranju,
+
+If you're opening this letter because you're angry with me, I won't tell you that you shouldn't be.
+
+Maybe I made mistakes. Maybe there were moments when I didn't understand you properly. Maybe there were things I could have handled differently.
+
+I'm not writing this to defend myself or make you forget anything.
+
+I just want to acknowledge that I'm not perfect, and I have things to learn too.
+
+Whatever happened between us, I hope we can both grow from it.
+
+You deserve to have your feelings respected, even when we don't agree.
+
+I hope life gives both of us the maturity to understand things we couldn't understand before.
+
+Take care,
+Prasanna.`
+    },
+    {
+        title: "When You Doubt Yourself",
+        body: `My dear Ranju,
+
+I wish you could see yourself through the eyes of someone who genuinely wants to see you happy.
+
+Please don't underestimate your abilities.
+
+You have dreams waiting for you, opportunities you haven't discovered yet and so many beautiful experiences ahead.
+
+Don't compare your journey with anyone else's.
+
+You don't need to prove your worth to the entire world.
+
+Work on your dreams, believe in your abilities and become someone your younger self would be proud of.
+
+I hope you achieve everything you've ever quietly wished for.
+
+Never stop believing in yourself.
+
+Prasanna.`
+    },
+    {
+        title: "When You Can't Sleep",
+        body: `Hey, night owl Ranju,
+
+It's one of those quiet nights, isn't it?
+
+The world is getting silent, the stars are shining, and your mind probably has its own little universe of thoughts.
+
+I hope you look at the moon someday and remember that even the darkest nights can have something beautiful in them.
+
+Don't overthink everything tonight.
+
+Tomorrow is another opportunity to laugh, learn, dream and experience something wonderful.
+
+Close your eyes, let your thoughts settle and give yourself some peaceful rest.
+
+Goodnight, Ranju.
+
+May your dreams be as beautiful as the night sky.
+
+Prasanna.`
+    },
+    {
+        title: "When You Remember Our Past",
+        body: `Ranju,
+
+Do you ever think about how two people can become such an important part of each other's stories?
+
+We had our own little world, our own conversations, our own moments and our own version of happiness.
+
+Not everything was perfect. Not every chapter had a happy ending.
+
+But I don't want to pretend that those moments meant nothing.
+
+I am grateful for the memories, the lessons and the feelings that became part of my life.
+
+I don't know how you remember our story, but I hope you can remember at least some of it with a smile.
+
+Whatever happens in the future, that chapter will always be a part of my journey.
+
+With sincerity,
+Prasanna.`
+    },
+    {
+        title: "When You Wonder About Our Future",
+        body: `My Ranju,
+
+I won't pretend that I know what the future has planned for us.
+
+There are so many things in life that we cannot control.
+
+I once imagined a future where we would grow together, achieve our dreams, make our families proud and celebrate all the little victories of life.
+
+That dream was precious to me.
+
+I still hope life brings beautiful things our way, but I also understand that a future has to be built with two people's happiness, choices and willingness.
+
+Whatever happens, I genuinely want you to have a wonderful life.
+
+And if our paths ever meet again in the way we once imagined, I hope we meet as better, wiser and happier versions of ourselves.
+
+Until then, keep shining.
+
+Prasanna.`
+    },
+    {
+        title: "When You Need to Know You're Special",
+        body: `To my Ranju,
+
+There are some people who enter our lives and leave behind feelings that are difficult to put into words.
+
+For me, you became one of those people.
+
+I don't know whether I have ever expressed everything properly, but I want you to know that you have been important to me.
+
+I have imagined beautiful things, hoped for possibilities and sometimes wished that life could be a little different.
+
+But one thing I never want is for my feelings to become a burden on you.
+
+You have your own dreams, your own choices and your own journey.
+
+I want you to be happy, whether life takes you along a road I imagined or somewhere completely different.
+
+If there's one thing I want you to remember from all these letters, it's this:
+
+You are worthy of genuine love, respect, happiness and beautiful things.
+
+Thank you for being a part of my story, Ranju.
+
+Some words may fade, some moments may pass, but the beautiful memories will always remain.
+
+With all the sincerity in my heart,
+
+Prasanna.`
+    }
+];
+
+// Get the letter window elements
+const openWhenModal = document.getElementById("open-when-modal");
+const openWhenTitle = document.getElementById("open-when-title");
+const openWhenContent = document.getElementById("open-when-content");
+const openWhenClose = document.getElementById("open-when-close");
+
+// Open an envelope
+document.querySelectorAll(".open-when-envelope").forEach((envelope) => {
+    envelope.addEventListener("click", () => {
+        const letterIndex = Number(envelope.dataset.letter);
+        const selectedLetter = openWhenLetterData[letterIndex];
+
+        if (!selectedLetter || !openWhenModal) return;
+
+        // Envelope opening animation
+        envelope.animate(
+            [
+                { transform: "scale(1) rotate(0deg)" },
+                { transform: "scale(1.08) rotate(-3deg)" },
+                { transform: "scale(0.95) rotate(3deg)" },
+                { transform: "scale(1) rotate(0deg)" }
+            ],
+            { duration: 450, easing: "ease-in-out" }
+        );
+
+        openWhenTitle.textContent = selectedLetter.title;
+        openWhenContent.textContent = selectedLetter.body;
+
+        openWhenModal.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    });
+});
+
+// Close the letter window
+function closeOpenWhenLetter() {
+    if (!openWhenModal) return;
+
+    openWhenModal.style.display = "none";
+    document.body.style.overflow = "";
+}
+
+if (openWhenClose) {
+    openWhenClose.addEventListener("click", closeOpenWhenLetter);
+}
+
+// Close when clicking outside the paper
+if (openWhenModal) {
+    openWhenModal.addEventListener("click", (event) => {
+        if (event.target === openWhenModal) {
+            closeOpenWhenLetter();
+        }
+    });
+}
+
+// Close with Escape key
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeOpenWhenLetter();
+    }
+});
