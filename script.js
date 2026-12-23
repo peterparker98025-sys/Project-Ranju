@@ -982,3 +982,50 @@ document.addEventListener("keydown", (event) => {
         closeOpenWhenLetter();
     }
 });
+
+// MAGICAL GIFT BOX INTERACTION
+
+const magicGiftOption = document.getElementById("magic-gift-option");
+const magicGiftModal = document.getElementById("magic-gift-modal");
+const magicGiftClose = document.getElementById("magic-gift-close");
+const magicGiftBox = document.getElementById("magic-gift-box");
+const magicGiftOpen = document.getElementById("magic-gift-open");
+const magicGiftReveal = document.getElementById("magic-gift-reveal");
+
+if (
+    magicGiftOption &&
+    magicGiftModal &&
+    magicGiftClose &&
+    magicGiftBox &&
+    magicGiftOpen &&
+    magicGiftReveal
+) {
+    magicGiftOption.addEventListener("click", function () {
+        magicGiftModal.style.display = "flex";
+        magicGiftBox.classList.remove("opened");
+        magicGiftReveal.style.display = "none";
+        magicGiftOpen.style.display = "inline-block";
+    });
+
+    magicGiftOpen.addEventListener("click", function () {
+        magicGiftBox.classList.add("opened");
+        magicGiftReveal.style.display = "block";
+        magicGiftOpen.style.display = "none";
+    });
+
+    magicGiftClose.addEventListener("click", function () {
+        magicGiftModal.style.display = "none";
+    });
+
+    magicGiftModal.addEventListener("click", function (event) {
+        if (event.target === magicGiftModal) {
+            magicGiftModal.style.display = "none";
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            magicGiftModal.style.display = "none";
+        }
+    });
+}

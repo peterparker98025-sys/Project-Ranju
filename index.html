@@ -16,6 +16,18 @@
 <main id="app">
 
     <section class="welcome-screen">
+        <video class="lotus-background-video"
+       autoplay
+       muted
+       loop
+       playsinline
+       preload="metadata">
+    <source src="videos/lotus-pond.mp4" type="video/mp4">
+</video>
+        <!-- CINEMATIC LOTUS ATMOSPHERE -->
+<div class="cinema-glow"></div>
+<div class="cinema-stars"></div>
+<div class="cinema-water"></div>
 
         <div class="floating-heart">♡</div>
         <div class="floating-star">✦</div>
@@ -54,6 +66,25 @@
 
 
 <section class="surprise-world" id="surprise-world">
+    <div class="world-petals" aria-hidden="true">
+    <span>🌸</span>
+    <span>🪷</span>
+    <span>🌸</span>
+    <span>🪷</span>
+    <span>🌸</span>
+    <span>🪷</span>
+    <span>🌸</span>
+    <span>🪷</span>
+</div>
+    <video class="world-background-video"
+       autoplay
+       muted
+       loop
+       playsinline
+       preload="metadata"
+       poster="images/lotus-pond.jpg">
+    <source src="videos/lotus-pond.mp4" type="video/mp4">
+</video>
 
     <div class="lotus-decoration">🪷</div>
 
@@ -97,6 +128,11 @@
             <h3>Virtual Gifts</h3>
             <p>Open your little surprises</p>
         </div>
+        <div class="surprise-item" id="magic-gift-option">
+    <div>🎁✨</div>
+    <h3>Magical Gift Box</h3>
+    <p>Open a little magic just for you</p>
+</div>
 
         <div class="surprise-item" id="lotus-option">
             <div>🪷</div>
@@ -628,6 +664,36 @@
 
     <button id="play-greeting">▶ Play Birthday Wish</button>
     <button id="stop-greeting">⏹ Stop</button>
+</div>
+
+<!-- MAGICAL GIFT BOX -->
+<div class="magic-gift-modal" id="magic-gift-modal">
+    <div class="magic-gift-card">
+
+        <button class="magic-gift-close" id="magic-gift-close">✕</button>
+
+        <h2>A Magical Gift for Ranju 🪷</h2>
+        <p>A little surprise is waiting inside!</p>
+
+        <div class="magic-gift-scene">
+            <div class="magic-gift-box" id="magic-gift-box">
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+                <div class="gift-ribbon"></div>
+                <div class="gift-bow">🎀</div>
+            </div>
+        </div>
+
+        <button class="magic-gift-open" id="magic-gift-open">
+            Open Your Gift ✨
+        </button>
+
+        <div class="magic-gift-reveal" id="magic-gift-reveal">
+            <h3>Keep Blooming, Ranju! 🌸</h3>
+            <p>May your life be filled with happiness, beautiful dreams and wonderful new beginnings. 🪷</p>
+        </div>
+
+    </div>
 </div>
 
  <script src="script.js"></script>
