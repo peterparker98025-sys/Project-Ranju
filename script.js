@@ -585,3 +585,70 @@ if (chatForm && chatInput && chatMessages) {
         }
     });
 }
+
+// BIRTHDAY VOICE GREETING
+const voiceGreetingPlay = document.getElementById("play-greeting");
+const voiceGreetingStop = document.getElementById("stop-greeting");
+const voiceGreetingType = document.getElementById("voice-type");
+const voiceGreetingLanguage = document.getElementById("greeting-language");
+
+const birthdayGreetings = {
+    en: "Happy birthday, Ranju! Wishing you a beautiful day filled with happiness, laughter, and lovely memories. May the year ahead bring you many wonderful moments. Enjoy your special day!",
+    ne: "जन्मदिनको धेरै धेरै शुभकामना, रञ्जु! तिम्रो दिन खुशी, हाँसो र सुन्दर सम्झनाहरूले भरियोस्। आउने वर्षले तिम्रो जीवनमा धेरै राम्रा अवसर र खुसीहरू ल्याओस्। आजको दिन रमाइलोसँग बिताऊ।"
+};
+
+function findBirthdayVoice(language, type) {
+    const voices = window.speechSynthesis.getVoices();
+
+    const matchingLanguage = voices.filter(voice =>
+        language === "ne"
+            ? voice.lang.toLowerCase().startsWith("ne")
+            : voice.lang.toLowerCase().startsWith("en")
+    );
+
+    if (matchingLanguage.length === 0) return null;
+
+    const femaleNames = /female|woman|zira|samantha|susan|karen|victoria|aria/i;
+    const maleNames = /male|man|david|mark|guy|daniel|alex/i;
+
+    const pattern = type === "female" ? femaleNames : maleNames;
+
+    return matchingLanguage.find(voice => pattern.test(voice.name))
+        || matchingLanguage[0];
+}
+
+if ("speechSynthesis" in window) {
+    voiceGreetingPlay.addEventListener("click", function () {
+        window.speechSynthesis.cancel();
+
+        const language = voiceGreetingLanguage.value;
+        const type = voiceGreetingType.value;
+        const voice = findBirthdayVoice(language, type);
+
+        if (!voice) {
+            alert(
+                language === "ne"
+                    ? "नेपाली आवाज यो डिभाइसमा उपलब्ध छैन। English आवाज प्रयोग गरेर हेर्नुहोस्।"
+                    : "No English voice is available on this device."
+            );
+            return;
+        }
+
+        const message = new SpeechSynthesisUtterance(
+            birthdayGreetings[language]
+        );
+
+        message.voice = voice;
+        message.lang = language === "ne" ? "ne-NP" : "en-US";
+        message.rate = 0.9;
+        message.pitch = type === "female" ? 1.15 : 0.9;
+
+        window.speechSynthesis.speak(message);
+    });
+
+    voiceGreetingStop.addEventListener("click", function () {
+        window.speechSynthesis.cancel();
+    });
+} else {
+    alert("Sorry, your browser does not support voice greetings.");
+}
