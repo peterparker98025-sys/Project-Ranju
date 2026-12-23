@@ -2163,3 +2163,150 @@ backdrop-filter: blur(12px);
         height: 210px;
     }
 }
+/* MAGICAL BUTTERFLY SURPRISE */
+
+.butterfly-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 12000;
+    background: rgba(25, 10, 40, 0.85);
+    backdrop-filter: blur(12px);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.butterfly-card {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: auto;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fff0f8, #e9ddff);
+    box-shadow: 0 0 45px rgba(230, 140, 220, 0.4);
+    animation: butterflyAppear 0.7s ease both;
+}
+
+.butterfly-card h2 {
+    color: #b34d83;
+    margin-bottom: 10px;
+}
+
+.butterfly-card > p {
+    color: #89617c;
+}
+
+.butterfly-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #e8a5c5;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.butterfly-scene {
+    position: relative;
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.magic-butterfly {
+    font-size: 90px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 18px #ed85d4);
+    animation: butterflyFly 3s ease-in-out infinite;
+    transition: transform 0.5s ease;
+    z-index: 2;
+}
+
+.magic-butterfly:hover {
+    transform: scale(1.2);
+}
+
+.butterfly-sparkles {
+    position: absolute;
+    color: #d58bdc;
+    font-size: 25px;
+    letter-spacing: 12px;
+    animation: sparkleGlow 2s ease-in-out infinite;
+}
+
+.butterfly-message {
+    display: none;
+    margin-top: 15px;
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    animation: butterflyMessage 1s ease both;
+}
+
+.butterfly-message h3 {
+    color: #b34d83;
+    margin-bottom: 12px;
+}
+
+.butterfly-message p {
+    color: #80536d;
+    line-height: 1.8;
+}
+
+@keyframes butterflyFly {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-22px) rotate(10deg);
+    }
+}
+
+@keyframes sparkleGlow {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes butterflyAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes butterflyMessage {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .butterfly-card {
+        padding: 40px 15px 25px;
+    }
+}

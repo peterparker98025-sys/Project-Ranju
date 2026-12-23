@@ -1029,3 +1029,44 @@ if (
         }
     });
 }
+// MAGICAL BUTTERFLY INTERACTION
+
+const butterflyOption = document.getElementById("butterfly-option");
+const butterflyModal = document.getElementById("butterfly-modal");
+const butterflyClose = document.getElementById("butterfly-close");
+const magicButterfly = document.getElementById("magic-butterfly");
+const butterflyMessage = document.getElementById("butterfly-message");
+
+if (
+    butterflyOption &&
+    butterflyModal &&
+    butterflyClose &&
+    magicButterfly &&
+    butterflyMessage
+) {
+    butterflyOption.addEventListener("click", function () {
+        butterflyModal.style.display = "flex";
+        butterflyMessage.style.display = "none";
+    });
+
+    magicButterfly.addEventListener("click", function () {
+        butterflyMessage.style.display = "block";
+        magicButterfly.style.transform = "scale(1.3)";
+    });
+
+    butterflyClose.addEventListener("click", function () {
+        butterflyModal.style.display = "none";
+    });
+
+    butterflyModal.addEventListener("click", function (event) {
+        if (event.target === butterflyModal) {
+            butterflyModal.style.display = "none";
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            butterflyModal.style.display = "none";
+        }
+    });
+}
