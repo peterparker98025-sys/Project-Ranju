@@ -656,12 +656,37 @@ message.rate = language === "ne" ? 0.82 : 0.88;
 message.pitch = type === "female" ? 1.05 : 0.95;
 
 message.volume = 1;
+// START FLOATING PETALS
+const floatingPetals = document.getElementById("floating-petals");
+
+if (floatingPetals) {
+    floatingPetals.classList.add("active");
+}
+
+// STOP PETALS WHEN GREETING FINISHES
+message.onend = function () {
+    if (floatingPetals) {
+        floatingPetals.classList.remove("active");
+    }
+};
+
+message.onerror = function () {
+    if (floatingPetals) {
+        floatingPetals.classList.remove("active");
+    }
+};
         window.speechSynthesis.speak(message);
     });
 
-    voiceGreetingStop.addEventListener("click", function () {
-        window.speechSynthesis.cancel();
-    });
+   voiceGreetingStop.addEventListener("click", function () {
+    window.speechSynthesis.cancel();
+
+    const floatingPetals = document.getElementById("floating-petals");
+
+    if (floatingPetals) {
+        floatingPetals.classList.remove("active");
+    }
+});
 } else {
     alert("Sorry, your browser does not support voice greetings.");
 }

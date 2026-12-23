@@ -1502,3 +1502,74 @@ backdrop-filter: blur(12px);
         filter: drop-shadow(0 0 15px #ed72ad);
     }
 }
+/* FLOATING LOTUS PETALS */
+.voice-greeting {
+    position: relative;
+    overflow: hidden;
+}
+
+.floating-petals {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    display: none;
+}
+
+.floating-petals.active {
+    display: block;
+}
+
+.floating-petals span {
+    position: absolute;
+    bottom: -40px;
+    font-size: 20px;
+    opacity: 0;
+    animation: floating-petal 4s ease-in-out infinite;
+}
+
+.floating-petals span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-petals span:nth-child(2) {
+    left: 25%;
+    animation-delay: 1s;
+}
+
+.floating-petals span:nth-child(3) {
+    left: 45%;
+    animation-delay: 2s;
+}
+
+.floating-petals span:nth-child(4) {
+    left: 65%;
+    animation-delay: 0.5s;
+}
+
+.floating-petals span:nth-child(5) {
+    left: 80%;
+    animation-delay: 1.5s;
+}
+
+.floating-petals span:nth-child(6) {
+    left: 90%;
+    animation-delay: 2.5s;
+}
+
+@keyframes floating-petal {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-350px) rotate(180deg);
+        opacity: 0;
+    }
+}
