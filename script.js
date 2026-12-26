@@ -1,26 +1,74 @@
+// =====================================
+// CINEMATIC MODAL CONTROLS
+// =====================================
 
-// WELCOME SCREEN
+const modalCloseTimers = new WeakMap();
+
+function openCinematicModal(modal, displayType = "flex") {
+    if (!modal) return;
+
+    clearTimeout(modalCloseTimers.get(modal));
+
+    modal.style.display = displayType;
+
+    requestAnimationFrame(() => {
+        modal.classList.add("modal-visible");
+    });
+}
+
+function closeCinematicModal(modal) {
+    if (!modal) return;
+
+    modal.classList.remove("modal-visible");
+
+    const timer = setTimeout(() => {
+        if (!modal.classList.contains("modal-visible")) {
+            modal.style.display = "none";
+        }
+    }, 450);
+
+    modalCloseTimers.set(modal, timer);
+}
+// WELCOME SCREEN - CINEMATIC TRANSITION
 const openButton = document.getElementById("open-surprise");
 const welcomeScreen = document.querySelector(".welcome-screen");
 const surpriseWorld = document.getElementById("surprise-world");
 
 if (openButton && welcomeScreen && surpriseWorld) {
     openButton.addEventListener("click", function () {
-        welcomeScreen.style.display = "none";
-        surpriseWorld.style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        const backgroundMusic = document.getElementById("background-music");
 
-if (backgroundMusic) {
-    backgroundMusic.play().catch(error => {
-        console.log("Music playback was blocked:", error);
+        openButton.disabled = true;
+        welcomeScreen.classList.add("leaving");
+
+        setTimeout(function () {
+            welcomeScreen.style.display = "none";
+
+            surpriseWorld.style.display = "block";
+            surpriseWorld.classList.add("world-entering");
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            const backgroundMusic =
+                document.getElementById("background-music");
+
+            if (backgroundMusic) {
+                backgroundMusic.play().catch(error => {
+                    console.log("Music playback was blocked:", error);
+                });
+            }
+
+            setTimeout(function () {
+                surpriseWorld.classList.remove("world-entering");
+            }, 1300);
+
+        }, 900);
     });
 }
-    });
-}
+
 
 
 // SCRATCH CARD INTERACTION
+
 const scratchOption = document.getElementById("scratch-option");
 const scratchModal = document.getElementById("scratch-modal");
 const closeScratch = document.getElementById("close-scratch");
@@ -28,22 +76,33 @@ const scratchCanvas = document.getElementById("scratch-canvas");
 
 if (scratchOption && scratchModal && closeScratch && scratchCanvas) {
     const ctx = scratchCanvas.getContext("2d", {
-    willReadFrequently: true
-});
+        willReadFrequently: true
+    });
 
     let isScratching = false;
     let scratchRevealed = false;
+    let lastPosition = null;
+
+    const canvasWidth = scratchCanvas.width;
+    const canvasHeight = scratchCanvas.height;
 
     function setupScratchCard() {
         scratchRevealed = false;
-        ctx.globalCompositeOperation = "source-over";
+        isScratching = false;
+        lastPosition = null;
 
-        const gradient = ctx.createLinearGradient(0, 0, 320, 180);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        const gradient = ctx.createLinearGradient(
+            0, 0, canvasWidth, canvasHeight
+        );
+
         gradient.addColorStop(0, "#e9a6c4");
         gradient.addColorStop(1, "#c7a2e9");
 
         ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, 320, 180);
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 21px Arial";
@@ -54,68 +113,86 @@ if (scratchOption && scratchModal && closeScratch && scratchCanvas) {
         ctx.fillText("Reveal your surprise", 160, 125);
 
         ctx.globalCompositeOperation = "destination-out";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 44;
     }
 
     function getScratchPosition(event) {
         const rect = scratchCanvas.getBoundingClientRect();
 
         return {
-            x: (event.clientX - rect.left) * 320 / rect.width,
-            y: (event.clientY - rect.top) * 180 / rect.height
+            x: (event.clientX - rect.left) * canvasWidth / rect.width,
+            y: (event.clientY - rect.top) * canvasHeight / rect.height
         };
     }
 
     scratchOption.addEventListener("click", function () {
-        scratchModal.style.display = "flex";
+        openCinematicModal(scratchModal, "flex");
         setupScratchCard();
     });
 
     closeScratch.addEventListener("click", function () {
-        scratchModal.style.display = "none";
+        closeCinematicModal(scratchModal);
+        isScratching = false;
     });
 
     scratchCanvas.addEventListener("pointerdown", function (event) {
         if (scratchRevealed) return;
 
+        event.preventDefault();
+
         isScratching = true;
         scratchCanvas.setPointerCapture(event.pointerId);
 
-        const pos = getScratchPosition(event);
+        lastPosition = getScratchPosition(event);
+
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        ctx.arc(lastPosition.x, lastPosition.y, 22, 0, Math.PI * 2);
         ctx.fill();
     });
 
     scratchCanvas.addEventListener("pointermove", function (event) {
         if (!isScratching || scratchRevealed) return;
 
-        const pos = getScratchPosition(event);
+        event.preventDefault();
+
+        const position = getScratchPosition(event);
+
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(lastPosition.x, lastPosition.y);
+        ctx.lineTo(position.x, position.y);
+        ctx.stroke();
+
+        lastPosition = position;
     });
 
     function stopScratching() {
         isScratching = false;
+        lastPosition = null;
+
         if (scratchRevealed) return;
 
-        const pixels = ctx.getImageData(0, 0, 320, 180).data;
+        const pixels = ctx.getImageData(
+            0, 0, canvasWidth, canvasHeight
+        ).data;
+
         let transparent = 0;
 
         for (let i = 3; i < pixels.length; i += 4) {
             if (pixels[i] < 128) transparent++;
         }
 
-        if (transparent / (320 * 180) > 0.38) {
+        if (transparent / (canvasWidth * canvasHeight) > 0.20) {
             scratchRevealed = true;
-            ctx.clearRect(0, 0, 320, 180);
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
         }
     }
 
     scratchCanvas.addEventListener("pointerup", stopScratching);
     scratchCanvas.addEventListener("pointercancel", stopScratching);
+    scratchCanvas.addEventListener("lostpointercapture", stopScratching);
 }
-
 
 // SECRET LETTER INTERACTION
 const letterOption = document.getElementById("letter-option");
@@ -124,11 +201,11 @@ const closeLetter = document.getElementById("close-letter");
 
 if (letterOption && letterModal && closeLetter) {
     letterOption.addEventListener("click", function () {
-        letterModal.style.display = "flex";
+        openCinematicModal(letterModal, "flex");
     });
 
     closeLetter.addEventListener("click", function () {
-        letterModal.style.display = "none";
+        closeCinematicModal(letterModal);
     });
 }
 
@@ -156,11 +233,11 @@ const giftSurprises = [
 
 if (giftOption && giftModal && giftClose && giftMessage) {
     giftOption.addEventListener("click", function () {
-        giftModal.style.display = "block";
+        openCinematicModal(giftModal, "block");
     });
 
     giftClose.addEventListener("click", function () {
-        giftModal.style.display = "none";
+        closeCinematicModal(giftModal);
     });
 
     document.querySelectorAll(".gift-box").forEach(function (box) {
@@ -187,11 +264,12 @@ const galleryClose = document.getElementById("gallery-close");
 
 if (galleryOption && galleryModal && galleryClose) {
     galleryOption.addEventListener("click", function () {
-        galleryModal.style.display = "block";
+        openCinematicModal(galleryModal, "block");
     });
 
     galleryClose.addEventListener("click", function () {
-        galleryModal.style.display = "none";
+        closeCinematicModal(galleryModal);
+
     });
 
     galleryModal.addEventListener("click", function (event) {
@@ -983,6 +1061,8 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
+
+
 // MAGICAL GIFT BOX INTERACTION
 
 const magicGiftOption = document.getElementById("magic-gift-option");
@@ -991,6 +1071,22 @@ const magicGiftClose = document.getElementById("magic-gift-close");
 const magicGiftBox = document.getElementById("magic-gift-box");
 const magicGiftOpen = document.getElementById("magic-gift-open");
 const magicGiftReveal = document.getElementById("magic-gift-reveal");
+
+let magicGiftCloseTimer = null;
+
+function closeMagicGiftModal() {
+    if (!magicGiftModal) return;
+
+    clearTimeout(magicGiftCloseTimer);
+
+    magicGiftModal.classList.add("is-closing");
+
+    magicGiftCloseTimer = setTimeout(() => {
+        magicGiftModal.style.display = "none";
+        magicGiftModal.classList.remove("is-closing");
+        magicGiftCloseTimer = null;
+    }, 450);
+}
 
 if (
     magicGiftOption &&
@@ -1001,7 +1097,12 @@ if (
     magicGiftReveal
 ) {
     magicGiftOption.addEventListener("click", function () {
+        clearTimeout(magicGiftCloseTimer);
+        magicGiftCloseTimer = null;
+
+        magicGiftModal.classList.remove("is-closing");
         magicGiftModal.style.display = "flex";
+
         magicGiftBox.classList.remove("opened");
         magicGiftReveal.style.display = "none";
         magicGiftOpen.style.display = "inline-block";
@@ -1013,22 +1114,25 @@ if (
         magicGiftOpen.style.display = "none";
     });
 
-    magicGiftClose.addEventListener("click", function () {
-        magicGiftModal.style.display = "none";
-    });
+    magicGiftClose.addEventListener("click", closeMagicGiftModal);
 
     magicGiftModal.addEventListener("click", function (event) {
         if (event.target === magicGiftModal) {
-            magicGiftModal.style.display = "none";
+            closeMagicGiftModal();
         }
     });
 
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            magicGiftModal.style.display = "none";
+        if (
+            event.key === "Escape" &&
+            magicGiftModal.style.display === "flex"
+        ) {
+            closeMagicGiftModal();
         }
     });
 }
+
+
 // MAGICAL BUTTERFLY INTERACTION
 
 const butterflyOption = document.getElementById("butterfly-option");
@@ -1036,6 +1140,22 @@ const butterflyModal = document.getElementById("butterfly-modal");
 const butterflyClose = document.getElementById("butterfly-close");
 const magicButterfly = document.getElementById("magic-butterfly");
 const butterflyMessage = document.getElementById("butterfly-message");
+
+let butterflyCloseTimer = null;
+
+function closeButterflyModal() {
+    if (!butterflyModal) return;
+
+    clearTimeout(butterflyCloseTimer);
+
+    butterflyModal.classList.add("is-closing");
+
+    butterflyCloseTimer = setTimeout(() => {
+        butterflyModal.style.display = "none";
+        butterflyModal.classList.remove("is-closing");
+        butterflyCloseTimer = null;
+    }, 450);
+}
 
 if (
     butterflyOption &&
@@ -1045,8 +1165,14 @@ if (
     butterflyMessage
 ) {
     butterflyOption.addEventListener("click", function () {
+        clearTimeout(butterflyCloseTimer);
+        butterflyCloseTimer = null;
+
+        butterflyModal.classList.remove("is-closing");
         butterflyModal.style.display = "flex";
+
         butterflyMessage.style.display = "none";
+        magicButterfly.style.transform = "";
     });
 
     magicButterfly.addEventListener("click", function () {
@@ -1054,22 +1180,24 @@ if (
         magicButterfly.style.transform = "scale(1.3)";
     });
 
-    butterflyClose.addEventListener("click", function () {
-        butterflyModal.style.display = "none";
-    });
+    butterflyClose.addEventListener("click", closeButterflyModal);
 
     butterflyModal.addEventListener("click", function (event) {
         if (event.target === butterflyModal) {
-            butterflyModal.style.display = "none";
+            closeButterflyModal();
         }
     });
 
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            butterflyModal.style.display = "none";
+        if (
+            event.key === "Escape" &&
+            butterflyModal.style.display === "flex"
+        ) {
+            closeButterflyModal();
         }
     });
 }
+
 // ==============================
 // GRAND BIRTHDAY CELEBRATION
 // ==============================
